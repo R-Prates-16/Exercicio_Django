@@ -1,2 +1,2 @@
-# Exercicio_Django
-Exercicios usando Django
+# exerciciosdjango
+Exercicios em Django
