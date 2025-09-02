@@ -1,0 +1,95 @@
+/* ========================================================= */
+/* 1. FORMULÁRIOS DE CADASTRO */
+/* ========================================================= */
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.form-container h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.form-container form p {
+  margin: 0;
+}
+
+.form-container label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--text-dark);
+  font-size: 0.95rem; /* Fonte um pouco menor para clareza */
+}
+
+/* Estilo dos Inputs, Selects e Textareas */
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container select,
+.form-container textarea {
+  width: 100%;
+  padding: 0.85rem 1rem; /* Mais padding para melhor visualização */
+  border: 1px solid var(--border-color);
+  border-radius: 8px; /* Cantos mais arredondados */
+  font-size: var(--font-size-base);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  background-color: var(--background-color); /* Levemente cinza para contraste */
+}
+
+/* Estado de Foco (quando o usuário clica no campo) */
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.15);
+  background-color: var(--card-background); /* Fundo branco para indicar foco */
+  outline: none;
+}
+
+/* Estilo do Botão de Envio (Submit) */
+.form-container .submit-button {
+  width: 100%;
+  padding: 0.9rem; /* Padding maior para melhor área de clique */
+  background-color: var(--add-color);
+  color: var(--text-light);
+  border: none;
+  border-radius: 8px; /* Cantos arredondados */
+  font-size: 1.1rem; /* Fonte um pouco maior para destaque */
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: 1.5rem;
+}
+
+.form-container .submit-button:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-container .submit-button:active {
+  transform: translateY(0);
+}
+
+/* Estilo para Mensagens de Erro */
+.errorlist {
+  color: var(--delete-color);
+  font-size: 0.85rem;
+  margin: 0.5rem 0 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.errorlist li {
+  margin-bottom: 0.25rem;
+}

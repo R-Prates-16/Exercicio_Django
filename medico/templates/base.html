@@ -1,0 +1,25 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Sistema Médico{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/list.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+    <div class="header">
+      <h1>Sistema Médico</h1>
+      <nav>
+          <a href="{% url 'listar_especialidades' %}">Especialidades</a> |
+          <a href="{% url 'listar_medicos' %}">Médicos</a>
+      </nav>
+      <hr>
+    </div>
+    <div class="content-wrapper">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

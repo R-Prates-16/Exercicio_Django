@@ -1,0 +1,93 @@
+/* ========================================================= */
+/* 1. VARIÁVEIS E ESTILOS GLOBAIS */
+/* ========================================================= */
+
+:root {
+  --primary-color: #007BFF;
+  --primary-hover-color: #0056b3;
+  --secondary-color: #6C757D;
+  --background-color: #F0F2F5;
+  --card-background: #FFFFFF;
+  --border-color: #DEE2E6;
+  --add-color: #28A745;
+  --delete-color: #DC3545;
+  --text-dark: #343A40;
+  --text-light: #F8F9FA;
+  
+  --font-family-sans-serif: 'Poppins', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-base: 1rem;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: var(--font-family-sans-serif);
+  background-color: var(--background-color);
+  color: var(--text-dark);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================================= */
+/* 2. HEADER E NAVEGAÇÃO */
+/* ========================================================= */
+
+.main-header {
+  background-color: var(--card-background);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.main-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.main-header nav a {
+  text-decoration: none;
+  color: var(--secondary-color);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.main-header nav a:hover {
+  color: var(--primary-color);
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+.main-header nav a.active {
+  color: var(--primary-color);
+  font-weight: 600;
+  background-color: rgba(0, 123, 255, 0.05);
+  border-bottom: 2px solid var(--primary-color);
+}
+
+/* ========================================================= */
+/* 3. LAYOUT DO CONTEÚDO */
+/* ========================================================= */
+
+.content-wrapper {
+  max-width: 1000px;
+  width: 95%;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background-color: var(--card-background);
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  min-height: 70vh; /* Garante que o container tenha uma altura mínima */
+}
+
+.content-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}

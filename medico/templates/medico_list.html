@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Médicos{% endblock %}
+
+{% block content %}
+<div class="list-header">
+    <h2>Lista de Médicos</h2>
+    <a href="{% url 'cadastrar_medico' %}" class="add-button">Adicionar Médico</a>
+</div>
+
+<ul class="card-list">
+    {% for medico in medicos %}
+        <li class="card-item">
+            <div class="card-content">
+                <div class="item-title">{{ medico.nome }}</div>
+                <div class="item-meta">
+                    <span>CRM: {{ medico.crm }}</span> |
+                    <span>Especialidade: {{ medico.especialidade.nome }}</span>
+                </div>
+            </div>
+            <div class="card-actions">
+                <a href="#" class="edit-link">Editar</a>
+                <a href="#" class="delete-link">Deletar</a>
+            </div>
+        </li>
+    {% empty %}
+        <li class="empty-list">Nenhum médico cadastrado.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

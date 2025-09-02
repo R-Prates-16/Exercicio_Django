@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Especialidades{% endblock %}
+
+{% block content %}
+<div class="list-header">
+    <h2>Lista de Especialidades</h2>
+    <a href="{% url 'cadastrar_especialidade' %}" class="add-button">Adicionar Especialidade</a>
+</div>
+
+<ul class="card-list">
+    {% for especialidade in especialidades %}
+        <li class="card-item">
+            <div class="card-content">
+                <div class="item-title">{{ especialidade.nome }}</div>
+                <div class="item-description">{{ especialidade.descricao }}</div>
+            </div>
+            <div class="card-actions">
+                <a href="#" class="edit-link">Editar</a>
+                <a href="#" class="delete-link">Deletar</a>
+            </div>
+        </li>
+    {% empty %}
+        <li class="empty-list">Nenhuma especialidade cadastrada.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,121 @@
+/* ========================================================= */
+/* 1. LAYOUT DA LISTA */
+/* ========================================================= */
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.list-header h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.list-header .add-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--add-color);
+  color: var(--text-light);
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.list-header .add-button:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.list-header .add-button::before {
+  content: '+';
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* ========================================================= */
+/* 2. CARDS DE LISTAGEM */
+/* ========================================================= */
+
+.card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card-list li {
+  background-color: var(--card-background);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-left: 5px solid var(--primary-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-list li:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-list .item-info {
+  flex-grow: 1;
+}
+
+.card-list .item-info .item-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.card-list .item-info .item-meta {
+  font-size: 0.9rem;
+  color: var(--secondary-color);
+  margin-top: 5px;
+}
+
+.card-list .item-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.card-list .item-actions a {
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  color: var(--primary-color);
+}
+
+.card-list .item-actions a.delete-link {
+  color: var(--delete-color);
+}
+
+.card-list .item-actions a:hover {
+  text-decoration: underline;
+}
+
+/* Estilo para a mensagem de lista vazia */
+.empty-list {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  font-style: italic;
+  text-align: center;
+  color: var(--secondary-color);
+  padding: 2rem;
+}
