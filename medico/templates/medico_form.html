@@ -1,12 +1,15 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Cadastro de Médico{% endblock %}
 
 {% block content %}
-<h2>Cadastrar Médico</h2>
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Salvar</button>
-</form>
+<div class="form-container">
+  <h2>Cadastrar Médico</h2>
+  <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="submit-button">Salvar</button>
+  </form>
+</div>
 {% endblock %}
