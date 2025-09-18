@@ -1,35 +1,49 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.urls import reverse_lazy
 from .models import Especialidade, Medico
 from .forms import EspecialidadeForm, MedicoForm
 
+class EspecialidadeListView(ListView):
+    model = Especialidade
+    template_name = 'especialidade_list.html'
+    context_object_name = 'especialidades'  # Adicionado
 
-# ----------------- ESPECIALIDADE -----------------
-def listar_especialidades(request):
-    especialidades = Especialidade.objects.all()
-    return render(request, 'especialidade_list.html', {'especialidades': especialidades})
+class EspecialidadeCreateView(CreateView):
+    model = Especialidade
+    form_class = EspecialidadeForm
+    template_name = 'especialidade_form.html'
+    success_url = reverse_lazy('listar_especialidades')
 
-def cadastrar_especialidade(request):
-    if request.method == 'POST':
-        form = EspecialidadeForm(request.POST)
-        if form.is_valid():
-            form.save()
-            return redirect('listar_especialidades')
-    else:
-        form = EspecialidadeForm()
-    return render(request, 'especialidade_form.html', {'form': form})
+class EspecialidadeUpdateView(UpdateView):
+    model = Especialidade
+    form_class = EspecialidadeForm
+    template_name = 'especialidade_form.html'
+    success_url = reverse_lazy('listar_especialidades')
 
+class EspecialidadeDeleteView(DeleteView):
+    model = Especialidade
+    template_name = 'especialidade_confirm_delete.html'
+    success_url = reverse_lazy('listar_especialidades')
 
-# ----------------- MÉDICO -----------------
-def listar_medicos(request):
-    medicos = Medico.objects.all()
-    return render(request, 'medico_list.html', {'medicos': medicos})
+class MedicoListView(ListView):
+    model = Medico
+    template_name = 'medico_list.html'
+    context_object_name = 'medicos'  # Adicionado
 
-def cadastrar_medico(request):
-    if request.method == 'POST':
-        form = MedicoForm(request.POST)
-        if form.is_valid():
-            form.save()
-            return redirect('listar_medicos')
-    else:
-        form = MedicoForm()
-    return render(request, 'medico_form.html', {'form': form})
+class MedicoCreateView(CreateView):
+    model = Medico
+    form_class = MedicoForm
+    template_name = 'medico_form.html'
+    success_url = reverse_lazy('listar_medicos')
+
+class MedicoUpdateView(UpdateView):
+    model = Medico
+    form_class = MedicoForm
+    template_name = 'medico_form.html'
+    success_url = reverse_lazy('listar_medicos')
+
+class MedicoDeleteView(DeleteView):
+    model = Medico
+    template_name = 'medico_confirm_delete.html'
+    success_url = reverse_lazy('listar_medicos')

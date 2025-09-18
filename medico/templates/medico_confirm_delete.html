@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir Médico{% endblock %}
+
+{% block content %}
+<div class="delete-confirmation">
+    <h2>Confirmar Exclusão</h2>
+    
+    <p>Tem certeza que deseja excluir o médico <strong>{{ object.nome }}</strong> (CRM: {{ object.crm }})?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="delete-button">Confirmar Exclusão</button>
+            <a href="{% url 'listar_medicos' %}" class="cancel-button">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

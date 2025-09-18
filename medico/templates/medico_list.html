@@ -19,8 +19,8 @@
                 </div>
             </div>
             <div class="card-actions">
-                <a href="#" class="edit-link">Editar</a>
-                <a href="#" class="delete-link">Deletar</a>
+                <a href="{% url 'editar_medico' medico.pk %}" class="edit-link">Editar</a>
+                <a href="{% url 'excluir_medico' medico.pk %}" class="delete-link">Deletar</a>
             </div>
         </li>
     {% empty %}

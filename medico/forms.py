@@ -6,8 +6,8 @@ class EspecialidadeForm(forms.ModelForm):
         model = Especialidade
         fields = ['nome', 'descricao']
 
-
 class MedicoForm(forms.ModelForm):
     class Meta:
         model = Medico
-        fields = ['nome', 'crm', 'email', 'telefone', 'data_nascimento', 'especialidade', 'ativo']
+        fields = ['nome', 'telefone', 'email', 'data_nascimento', 'crm', 'especialidade']
+        # Note que removi 'endereco' pois não existe no seu modelo

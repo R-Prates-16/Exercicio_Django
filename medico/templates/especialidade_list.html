@@ -16,8 +16,8 @@
                 <div class="item-description">{{ especialidade.descricao }}</div>
             </div>
             <div class="card-actions">
-                <a href="#" class="edit-link">Editar</a>
-                <a href="#" class="delete-link">Deletar</a>
+                <a href="{% url 'editar_especialidade' especialidade.pk %}" class="edit-link">Editar</a>
+                <a href="{% url 'excluir_especialidade' especialidade.pk %}" class="delete-link">Deletar</a>
             </div>
         </li>
     {% empty %}

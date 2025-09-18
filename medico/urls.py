@@ -1,12 +1,19 @@
+# medico/urls.py - CORRIGIDO
 from django.urls import path
-from . import views
+from .views import (EspecialidadeListView, EspecialidadeCreateView, EspecialidadeUpdateView,
+                    EspecialidadeDeleteView, MedicoListView, MedicoCreateView, MedicoUpdateView,
+                    MedicoDeleteView)
 
 urlpatterns = [
     # Especialidades
-    path('especialidades/', views.listar_especialidades, name='listar_especialidades'),
-    path('especialidades/cadastrar/', views.cadastrar_especialidade, name='cadastrar_especialidade'),
+    path('especialidades/', EspecialidadeListView.as_view(), name='listar_especialidades'),
+    path('especialidades/cadastrar/', EspecialidadeCreateView.as_view(), name='cadastrar_especialidade'),
+    path('especialidades/<int:pk>/editar/', EspecialidadeUpdateView.as_view(), name='editar_especialidade'),
+    path('especialidades/<int:pk>/excluir/', EspecialidadeDeleteView.as_view(), name='excluir_especialidade'),
 
     # Médicos
-    path('medicos/', views.listar_medicos, name='listar_medicos'),
-    path('medicos/cadastrar/', views.cadastrar_medico, name='cadastrar_medico'),
+    path('medicos/', MedicoListView.as_view(), name='listar_medicos'),
+    path('medicos/cadastrar/', MedicoCreateView.as_view(), name='cadastrar_medico'),
+    path('medicos/<int:pk>/editar/', MedicoUpdateView.as_view(), name='editar_medico'),
+    path('medicos/<int:pk>/excluir/', MedicoDeleteView.as_view(), name='excluir_medico'),
 ]

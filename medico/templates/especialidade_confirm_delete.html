@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Excluir Especialidade{% endblock %}
+
+{% block content %}
+<div class="delete-confirmation">
+    <h2>Confirmar Exclusão</h2>
+    
+    <p>Tem certeza que deseja excluir a especialidade <strong>{{ object.nome }}</strong>?</p>
+    <p class="warning">Atenção: Esta ação não pode ser desfeita.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="delete-button">Confirmar Exclusão</button>
+            <a href="{% url 'listar_especialidades' %}" class="cancel-button">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
